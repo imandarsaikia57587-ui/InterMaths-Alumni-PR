@@ -3,12 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Imandar Saikia — InterMaths Alumni &amp; Opportunities Hub</title>
-  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <title>Imandar Saikia – InterMaths Alumni, Opportunities &amp; PR Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -20,1285 +18,971 @@
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            navy: '#0F172A',
-            navylight: '#1E293B',
-            emeraldbrand: '#059669',
-            emeralddark: '#047857',
-          },
-        },
-      },
+            navy: {
+              950: '#071124',
+              900: '#0B1933',
+              800: '#13274D',
+              700: '#1D3A70',
+            },
+            emerald: {
+              600: '#059669',
+              500: '#10B981',
+              400: '#34D399',
+              50: '#ECFDF5',
+            }
+          }
+        }
+      }
     };
   </script>
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .hero-gradient {
+      background: radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.16) 0%, transparent 45%),
+                  linear-gradient(135deg, #071124 0%, #0B1933 55%, #13274D 100%);
+    }
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -8px rgba(11, 25, 51, 0.12);
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-emeraldbrand selection:text-white min-h-screen flex flex-col">
+<body class="antialiased selection:bg-emerald-500 selection:text-white">
 
-  <!-- Sticky Navigation Bar -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <!-- Candidate Brand -->
-      <a href="#top" class="flex items-center gap-2.5 text-left group shrink-0">
-        <span class="w-9 h-9 rounded-xl bg-navy text-emerald-400 font-display font-extrabold text-sm flex items-center justify-center shadow-sm border border-emerald-500/30 group-hover:bg-emeraldbrand group-hover:text-white transition-colors">
+  <!-- TOP NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-navy-900 text-emerald-400 font-display font-extrabold flex items-center justify-center text-base shadow-sm">
           IS
-        </span>
-        <div class="leading-tight">
-          <span class="block font-display font-bold text-navy text-sm sm:text-base">Imandar Saikia</span>
-          <span class="block text-[11px] font-medium text-slate-500">InterMaths • EMA PR Candidate</span>
         </div>
-      </a>
+        <div>
+          <span class="font-display font-bold text-navy-900 text-sm sm:text-base block leading-tight">Imandar Saikia</span>
+          <span class="text-[11px] font-medium text-slate-500 block leading-tight">InterMaths EMA PR Candidate</span>
+        </div>
+      </div>
 
-      <!-- Two-Tab Switcher (Opportunities vs Suggestions & Alumni Insights) -->
-      <nav class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200/80" aria-label="Portal Tabs">
-        <button type="button" data-tab-target="opportunities" class="main-tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+      <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto py-1" aria-label="Main Tabs">
+        <button
+          type="button"
+          data-tab="opportunities"
+          onclick="switchTab('opportunities')"
+          class="tab-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy-900 text-white shadow-sm whitespace-nowrap transition-all"
+        >
           Opportunities Hub
         </button>
-        <button type="button" data-tab-target="suggestions" class="main-tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
-          Suggestions &amp; Alumni Insights
+        <button
+          type="button"
+          data-tab="suggestions"
+          onclick="switchTab('suggestions')"
+          class="tab-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy-900 hover:bg-slate-100 whitespace-nowrap transition-all"
+        >
+          Alumni &amp; Suggestions
+        </button>
+        <button
+          type="button"
+          data-tab="portfolio"
+          onclick="switchTab('portfolio')"
+          class="tab-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy-900 hover:bg-slate-100 whitespace-nowrap transition-all"
+        >
+          Portfolio &amp; Press
         </button>
       </nav>
-
-      <!-- Share Opportunity Quick Trigger -->
-      <button type="button" id="headerAddOppBtn" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-navy hover:bg-emeraldbrand text-white text-xs font-semibold shadow-sm transition-colors shrink-0">
-        <span>+ Share Opportunity</span>
-      </button>
     </div>
   </header>
 
-  <!-- Hero & Alumni Bridge Mission -->
-  <section id="top" class="relative overflow-hidden bg-navy text-white pt-10 pb-12 sm:pt-14 sm:pb-16">
-    <!-- Subtle Geometric Background -->
-    <div class="absolute inset-0 opacity-20 pointer-events-none" aria-hidden="true">
-      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <pattern id="network-grid" width="48" height="48" patternUnits="userSpaceOnUse">
-            <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#34D399" stroke-width="0.6" stroke-opacity="0.45" />
-            <circle cx="48" cy="48" r="1.5" fill="#10B981" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#network-grid)" />
-      </svg>
-    </div>
-
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        <!-- Left Pitch -->
-        <div class="lg:col-span-7 space-y-4">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 text-xs font-semibold">
-            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            InterMaths EMA Programme Representative Candidacy
+  <!-- HERO SECTION WITH PORTRAIT -->
+  <section class="hero-gradient text-white border-b border-navy-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-8 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-emerald-300 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Erasmus Mundus InterMaths · Student &amp; Alumni Bridge
           </div>
 
-          <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-[1.14] text-white">
-            One Shared Bridge Between <span class="text-emerald-400">InterMaths Students &amp; Alumni.</span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] leading-tight tracking-tight">
+            Building a Common Platform for <span class="text-emerald-400">InterMaths Alumni</span> &amp; Verified Research Opportunities.
           </h1>
 
-          <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
-            I’m <strong class="text-white">Imandar Saikia</strong>. Right now, finding an InterMaths alumnus already working in the lab, PhD group, or company you want to target means cold-searching alone. My core goal as EMA Programme Representative is to replace guesswork with a <strong class="text-white">shared alumni-student platform</strong>—where alumni share real-life experience on which opportunities to pursue, offer ethical referrals, and connect directly with students who share their research interests.
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+            Right now, finding seniors working in our exact specialization or navigating Summer 2027 internships and PhD calls means cold-searching alone. My goal as EMA Programme Representative is simple: create one shared hub where alumni share real-life experience and ethical referral guidance, and students collaborate openly.
           </p>
 
-          <!-- Leadership Track Record Strip (No Academics) -->
-          <div class="pt-2 grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div class="rounded-xl bg-navylight/90 border border-slate-700/80 p-3.5">
-              <span class="block text-[11px] font-mono uppercase tracking-wider text-emerald-400">3 Consecutive Years</span>
-              <span class="block font-display font-bold text-sm text-white mt-0.5">Student Union Secretary</span>
-              <span class="block text-xs text-slate-400 mt-0.5">High School Governance</span>
-            </div>
-            <div class="rounded-xl bg-navylight/90 border border-slate-700/80 p-3.5">
-              <span class="block text-[11px] font-mono uppercase tracking-wider text-emerald-400">0-to-1 Community Builder</span>
-              <span class="block font-display font-bold text-sm text-white mt-0.5">Co-Founder, Pragya</span>
-              <span class="block text-xs text-slate-400 mt-0.5">Peer Mentorship &amp; Outreach</span>
-            </div>
-            <div class="rounded-xl bg-navylight/90 border border-slate-700/80 p-3.5">
-              <span class="block text-[11px] font-mono uppercase tracking-wider text-emerald-400">Hindu College</span>
-              <span class="block font-display font-bold text-sm text-white mt-0.5">Senior Member, Manthan</span>
-              <span class="block text-xs text-slate-400 mt-0.5">The Quizzing Society</span>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-3 pt-2">
-            <button type="button" data-tab-target="opportunities" class="main-tab-trigger px-5 py-2.5 rounded-xl bg-emeraldbrand hover:bg-emeralddark text-white font-semibold text-xs sm:text-sm shadow-lg shadow-emerald-950/40 transition-colors">
-              Browse Verified Opportunities →
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button
+              type="button"
+              onclick="switchTab('opportunities')"
+              class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-display font-bold text-sm shadow-lg shadow-emerald-950/30 transition-all"
+            >
+              Explore July 2027 Internships &amp; PhDs
             </button>
-            <button type="button" data-tab-target="suggestions" class="main-tab-trigger px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-xs sm:text-sm transition-colors">
-              Read &amp; Post Alumni Insights
+            <button
+              type="button"
+              onclick="switchTab('suggestions')"
+              class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm transition-all"
+            >
+              Connect with Alumni / Share Idea
             </button>
-            <button type="button" id="copyLinkBtn" class="px-4 py-2.5 rounded-xl bg-transparent hover:bg-white/5 border border-slate-700 text-slate-300 hover:text-white font-semibold text-xs sm:text-sm transition-colors">
-              Copy Portal Link
+            <button
+              type="button"
+              onclick="switchTab('portfolio')"
+              class="px-4 py-2.5 rounded-xl text-emerald-300 hover:text-white text-sm font-semibold underline underline-offset-4 transition-all"
+            >
+              Read Portfolio &amp; Sentinel Press →
             </button>
-            <span id="copyToast" class="hidden text-xs font-semibold text-emerald-300">Link copied ✓</span>
           </div>
         </div>
 
-        <!-- Right: How This Platform Works -->
-        <div class="lg:col-span-5">
-          <div class="bg-navylight/95 border border-slate-700/80 rounded-2xl p-6 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-700/80">
-              <div>
-                <span class="text-[11px] font-mono uppercase tracking-wider text-emerald-400">Core Agenda</span>
-                <h2 class="font-display font-bold text-lg text-white mt-0.5">Why This Common Platform Matters</h2>
-              </div>
-              <div class="sync-status-pill inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700 text-[11px] font-semibold text-slate-300">
-                <span class="sync-status-dot w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span class="sync-status-text">Live Sync</span>
+        <!-- Right Portrait Card -->
+        <div class="lg:col-span-4 flex justify-center lg:justify-end">
+          <div class="w-full max-w-[300px] bg-white/5 backdrop-blur-md border border-white/15 rounded-2xl p-4 shadow-2xl">
+            <div class="aspect-square w-full overflow-hidden rounded-xl border border-white/10 bg-navy-800">
+              <!-- IMPORTANT: Upload your photo to GitHub in the same folder and name it imandar.jpg -->
+              <img
+                src="imandar.jpg"
+                alt="Imandar Saikia – InterMaths EMA Programme Representative Candidate"
+                class="w-full h-full object-cover object-top"
+                onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Imandar+Saikia&background=059669&color=fff&size=512&bold=true';"
+              />
+            </div>
+            <div class="mt-3.5 text-center">
+              <h2 class="font-display font-bold text-white text-lg">Imandar Saikia</h2>
+              <p class="text-xs text-emerald-300 font-medium mt-0.5">InterMaths Cohort · Univ. of L'Aquila &amp; Partner Tracks</p>
+              <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-center gap-2 text-[11px] text-slate-300">
+                <span class="px-2 py-0.5 rounded bg-white/10">3x Union Secy</span>
+                <span class="px-2 py-0.5 rounded bg-white/10">Pragya Co-Founder</span>
+                <span class="px-2 py-0.5 rounded bg-white/10">Manthan</span>
               </div>
             </div>
-
-            <ul class="space-y-3 text-xs sm:text-sm text-slate-200">
-              <li class="flex items-start gap-2.5">
-                <span class="text-emerald-400 font-bold mt-0.5">01.</span>
-                <span><strong class="text-white">Real-Life Alumni Experience:</strong> Alumni share candid advice on which internships, summer schools, and PhD groups actually fit InterMaths backgrounds.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-emerald-400 font-bold mt-0.5">02.</span>
-                <span><strong class="text-white">Find Alumni in Your Domain:</strong> Post the research field or lab you’re interested in so we can connect you with alumni already working there—no cold-searching alone.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-emerald-400 font-bold mt-0.5">03.</span>
-                <span><strong class="text-white">Ethical Referrals &amp; Verified Calls:</strong> Transparent, merit-based referral guidance alongside verified July 2027 internships and PhD openings.</span>
-              </li>
-            </ul>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Main Two-Tab Workspace -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-
-    <!-- =======================================================================
-         TAB 1: OPPORTUNITIES HUB (VERIFIED CALLS + MEMBER/ALUMNI SUBMISSIONS)
-         ======================================================================= -->
-    <section id="panel-opportunities" class="tab-panel">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-        <div>
-          <span class="text-xs font-mono font-semibold uppercase tracking-widest text-emeraldbrand">Curated &amp; Community Feed</span>
-          <h2 class="mt-1 font-display font-extrabold text-2xl sm:text-3xl text-navy">
-            PhD, Internship &amp; Research Opportunities Hub
-          </h2>
-          <p class="mt-1.5 text-sm text-slate-600 max-w-3xl">
-            Verified Summer/July 2027 internships and funded PhD calls for InterMaths students. Listings checked against official portals carry the <span class="font-semibold text-emeralddark">Verified by Imandar ✓</span> badge, and any student or alumnus can share new leads.
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-          <button id="toggleSavedOnlyBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-navy text-xs sm:text-sm font-semibold transition-colors">
-            <span>Saved (<span id="savedCountBadge">0</span>)</span>
-          </button>
-          <button id="openAddOppModalBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emeraldbrand hover:bg-emeralddark text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
-            <span class="text-base leading-none">+</span>
-            <span>Share Opportunity</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Filter & Search Bar -->
-      <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 mb-7 shadow-sm space-y-4">
-        <div id="oppCategoryTabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Opportunity Categories">
-          <!-- Populated via JS -->
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 pt-3 border-t border-slate-100">
-          <div class="md:col-span-7 relative">
-            <label for="oppSearchInput" class="sr-only">Search opportunities</label>
-            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-            <input
-              id="oppSearchInput"
-              type="text"
-              placeholder="Search university, city, July 2027, ETH, CERN, Aalto, ISTA, SISSA, INRIA..."
-              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-emeraldbrand focus:border-emeraldbrand"
-            />
-          </div>
-          <div class="md:col-span-5">
-            <label for="oppTrackFilter" class="sr-only">Filter by Specialization Track</label>
-            <select
-              id="oppTrackFilter"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-navy font-medium focus:outline-none focus:ring-2 focus:ring-emeraldbrand focus:border-emeraldbrand"
-            >
-              <option value="All Tracks">Focus Area: All Tracks</option>
-              <option value="Healthcare & Epidemiology">Healthcare &amp; Epidemiology</option>
-              <option value="Scientific Computing">Scientific Computing</option>
-              <option value="Industrial & Finance">Industrial &amp; Finance</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <!-- Opportunities Cards Grid -->
-      <div id="opportunitiesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <!-- Populated safely via JS -->
-      </div>
-    </section>
-
-    <!-- =======================================================================
-         TAB 2: SUGGESTIONS & ALUMNI EXPERIENCE (NO VOTING)
-         ======================================================================= -->
-    <section id="panel-suggestions" class="tab-panel hidden">
-      <div class="mb-7">
-        <span class="text-xs font-mono font-semibold uppercase tracking-widest text-emeraldbrand">Alumni-Student Exchange</span>
-        <h2 class="mt-1 font-display font-extrabold text-2xl sm:text-3xl text-navy">
-          Suggestions, Alumni Real-Life Advice &amp; Connection Requests
+  <!-- ===================================================================== -->
+  <!-- TAB 1: LIVE OPPORTUNITIES HUB                                         -->
+  <!-- ===================================================================== -->
+  <main id="tab-opportunities" class="tab-panel max-w-6xl mx-auto px-4 sm:px-6 py-10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 mb-2">
+          Curated &amp; Community-Updated Board
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-900">
+          Summer / July 2027 Internships &amp; PhD Openings
         </h2>
-        <p class="mt-1.5 text-sm text-slate-600 max-w-3xl">
-          <strong>For Alumni:</strong> Share real-life insights on which internships/PhDs to pursue, lab culture, or fields you can mentor in. <br class="hidden sm:inline" />
-          <strong>For Students:</strong> Request to connect with alumni working in a specific research area/company, or drop an anonymous or named suggestion for our cohort.
+        <p class="text-slate-600 text-sm sm:text-base mt-1 max-w-2xl">
+          Direct official links to research fellowships, Summer 2027 internships, and funded PhD calls relevant to InterMaths tracks. Listings checked by me carry the <span class="font-semibold text-emerald-700">Verified by Imandar ✓</span> badge.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <!-- Left: Submission Form -->
-        <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm">
-          <h3 class="font-display font-bold text-lg text-navy">Post an Insight, Request, or Suggestion</h3>
-          <p class="text-xs text-slate-500 mt-1 mb-5">
-            Synced directly to our shared cohort board.
-          </p>
+      <button
+        type="button"
+        onclick="openOppModal()"
+        class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm shadow-sm transition-all shrink-0"
+      >
+        <span>+ Share an Opportunity</span>
+      </button>
+    </div>
 
-          <form id="suggestionForm" class="space-y-4">
-            <!-- Role Selector -->
-            <div>
-              <label for="posterRole" class="block text-xs font-bold text-navy mb-1">I am posting as</label>
-              <select id="posterRole" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-navy font-medium focus:outline-none focus:ring-2 focus:ring-emeraldbrand">
-                <option value="Current InterMaths Student">Current InterMaths Student</option>
-                <option value="InterMaths Alumni">InterMaths Alumni (Sharing Experience / Mentorship)</option>
-              </select>
-            </div>
-
-            <!-- Anonymous Toggle -->
-            <div id="anonToggleRow" class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-              <div>
-                <span class="block text-xs font-bold text-navy">Post Anonymously</span>
-                <span class="block text-[11px] text-slate-500">Displays as "Anonymous InterMaths Student"</span>
-              </div>
-              <label class="relative inline-flex items-center cursor-pointer">
-                <input id="anonymousToggle" type="checkbox" checked class="sr-only peer" />
-                <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-emeraldbrand rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emeraldbrand"></div>
-              </label>
-            </div>
-
-            <div>
-              <label for="senderName" class="block text-xs font-bold text-navy mb-1">Your Name &amp; Current Lab / Role (optional for students)</label>
-              <input
-                id="senderName"
-                type="text"
-                maxlength="70"
-                disabled
-                placeholder="Posting as Anonymous InterMaths Student"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-300 text-sm text-navy disabled:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emeraldbrand focus:border-emeraldbrand"
-              />
-            </div>
-
-            <div>
-              <label for="suggestionTopic" class="block text-xs font-bold text-navy mb-1">Category</label>
-              <select id="suggestionTopic" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-emeraldbrand">
-                <option value="Alumni Real-Life Experience">Alumni Real-Life Experience (Which Opportunities to Pursue)</option>
-                <option value="Alumni Connection Request">Alumni Connection Request (Looking for Alumni in a Field/Lab)</option>
-                <option value="Ethical Referral / Mentorship">Ethical Referral / Application Guidance</option>
-                <option value="Cohort Suggestion">Cohort Suggestion / General Idea</option>
-              </select>
-            </div>
-
-            <div>
-              <div class="flex items-center justify-between mb-1">
-                <label for="suggestionText" class="block text-xs font-bold text-navy">Message <span class="text-rose-600">*</span></label>
-                <span id="suggestionCharCount" class="text-[11px] font-mono text-slate-400">0 / 500</span>
-              </div>
-              <textarea
-                id="suggestionText"
-                rows="4"
-                maxlength="500"
-                required
-                placeholder="e.g., Looking to connect with any InterMaths alumni currently doing a PhD or R&D work in epidemiological modelling or scientific machine learning—would love 15 mins of advice on applications."
-                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-emeraldbrand focus:border-emeraldbrand"
-              ></textarea>
-            </div>
-
-            <div class="flex items-center justify-between gap-3 pt-1">
-              <span id="formStatusMsg" class="text-xs font-semibold text-emeralddark" role="status"></span>
-              <button type="submit" class="ml-auto px-5 py-2.5 rounded-xl bg-emeraldbrand hover:bg-emeralddark text-white text-sm font-semibold shadow-sm transition-colors">
-                Post to Board
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <!-- Right: Live Feed -->
-        <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 mb-5">
-            <div>
-              <h3 class="font-display font-bold text-lg text-navy">Live Alumni &amp; Student Exchange Feed</h3>
-              <p class="text-xs text-slate-500 mt-0.5">Real-life advice from alumni and connection requests from current students.</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <span id="notesCountBadge" class="text-xs font-mono font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-navy">0 posts</span>
-              <button type="button" id="manualSyncBtn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emeralddark text-xs font-semibold transition-colors">
-                <span id="manualSyncIcon">↻</span>
-                <span>Refresh</span>
-              </button>
-            </div>
-          </div>
-
-          <div id="cohortNotesFeed" class="space-y-3.5 max-h-[34rem] overflow-y-auto pr-1">
-            <!-- Populated safely via DOM nodes -->
-          </div>
-        </div>
+    <!-- Search & Filter Bar -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-4 mb-6 shadow-sm flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+      <div class="flex flex-wrap gap-1.5" id="oppFilterBtns">
+        <button type="button" data-filter="ALL" onclick="setOppFilter('ALL')" class="opp-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy-900 text-white">All Listings</button>
+        <button type="button" data-filter="July 2027 Internship" onclick="setOppFilter('July 2027 Internship')" class="opp-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">July 2027 Internships</button>
+        <button type="button" data-filter="PhD Position" onclick="setOppFilter('PhD Position')" class="opp-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">PhD Positions</button>
+        <button type="button" data-filter="VERIFIED" onclick="setOppFilter('VERIFIED')" class="opp-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100">Verified Only ✓</button>
       </div>
-    </section>
 
+      <input
+        type="text"
+        id="oppSearchInput"
+        oninput="renderOpportunities()"
+        placeholder="Search ETH, CERN, Aalto, Vienna, PhD, PDE..."
+        class="w-full md:w-72 px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+      />
+    </div>
+
+    <!-- Opportunities Grid -->
+    <div id="opportunitiesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
   </main>
 
-  <!-- Minimal Footer -->
-  <footer class="bg-navy text-slate-300 py-7 border-t border-slate-800 mt-auto">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+  <!-- ===================================================================== -->
+  <!-- TAB 2: SUGGESTIONS & ALUMNI EXPERIENCE PLATFORM (NO PUBLIC VOTING)    -->
+  <!-- ===================================================================== -->
+  <section id="tab-suggestions" class="tab-panel hidden max-w-6xl mx-auto px-4 sm:px-6 py-10">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-8">
       <div>
-        <strong class="text-white">Imandar Saikia</strong> • Candidate for InterMaths EMA Programme Representative
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 mb-2">
+          Open Cohort &amp; Alumni Dialogue (No Voting)
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-900">
+          Alumni Insights &amp; Student Connection Board
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-1 max-w-2xl">
+          A shared space for <strong>InterMaths Alumni</strong> to post real-life advice on which opportunities to pursue, and for <strong>Current Students</strong> to request introductions to alumni working in their target research area or company—within clear ethical boundaries.
+        </p>
       </div>
-      <div class="flex items-center gap-4 text-slate-400">
-        <button type="button" data-tab-target="opportunities" class="main-tab-trigger hover:text-emerald-400 transition-colors">Opportunities Hub</button>
-        <button type="button" data-tab-target="suggestions" class="main-tab-trigger hover:text-emerald-400 transition-colors">Suggestions &amp; Alumni</button>
-        <a href="https://www.em-a.eu/" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">EMA Official ↗</a>
-      </div>
-    </div>
-  </footer>
 
-  <!-- Modal: Share an Opportunity -->
-  <div id="addOppModal" class="hidden fixed inset-0 z-50 bg-navy/75 backdrop-blur-sm p-4 overflow-y-auto flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="addOppModalTitle">
-    <div class="bg-white border border-slate-200 rounded-2xl max-w-xl w-full p-6 sm:p-7 shadow-2xl my-auto">
-      <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-200">
-        <div>
-          <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-emeraldbrand">Student &amp; Alumni Contribution</span>
-          <h3 id="addOppModalTitle" class="font-display font-bold text-xl text-navy mt-0.5">
-            Share a PhD, Internship, or Research Call
-          </h3>
-          <p class="text-xs text-slate-500 mt-1">
-            Your name is shown on the listing, and it receives the <strong class="text-emeralddark">Verified by Imandar ✓</strong> badge once the official link is checked.
-          </p>
-        </div>
-        <button id="closeAddOppModalBtn" type="button" aria-label="Close modal" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold transition-colors">
-          ✕
+      <div class="flex items-center gap-2 self-start">
+        <span id="syncStatusPill" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+          Connecting...
+        </span>
+        <button type="button" onclick="syncFromCloud(true)" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700">
+          ↻ Sync
         </button>
       </div>
+    </div>
 
-      <form id="addOppForm" class="mt-5 space-y-4">
-        <div>
-          <label for="oppContributorName" class="block text-xs font-bold text-navy mb-1">
-            Your Name (Student or Alumnus) <span class="text-rose-600">*</span>
-          </label>
-          <input
-            id="oppContributorName"
-            type="text"
-            required
-            minlength="2"
-            maxlength="60"
-            placeholder="e.g., Priya Nair (InterMaths Alumni)"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-emeraldbrand focus:border-emeraldbrand"
-          />
-        </div>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left Form -->
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="font-display font-bold text-lg text-navy-900 mb-1">Post an Insight, Request, or Suggestion</h3>
+        <p class="text-xs text-slate-500 mb-4">
+          Whether you are an alumnus sharing lessons learned or a student looking for seniors in a specific lab/industry, post below (named or anonymously).
+        </p>
 
-        <div>
-          <label for="oppTitleInput" class="block text-xs font-bold text-navy mb-1">
-            Opportunity Title <span class="text-rose-600">*</span>
-          </label>
-          <input
-            id="oppTitleInput"
-            type="text"
-            required
-            maxlength="140"
-            placeholder="e.g., TU Wien — Research Assistantship in Scientific Computing"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-emeraldbrand focus:border-emeraldbrand"
-          />
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <form id="suggestionForm" onsubmit="submitSuggestion(event)" class="space-y-4">
           <div>
-            <label for="oppCategoryInput" class="block text-xs font-bold text-navy mb-1">Category <span class="text-rose-600">*</span></label>
-            <select id="oppCategoryInput" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-emeraldbrand">
-              <option value="July 2027 Internships">July 2027 Internships</option>
-              <option value="PhD Positions">PhD Positions</option>
-              <option value="Grants & Summer Schools">Grants &amp; Summer Schools</option>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Entry Type</label>
+            <select id="suggCategory" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="Alumni Real-Life Advice">Alumni Real-Life Advice (Which Opportunities to Pursue)</option>
+              <option value="Find Alumni in My Field">Student Request: Connect Me with Alumni in a Field/Lab</option>
+              <option value="Ethical Referral / Lab Lead">Ethical Referral or Thesis/Internship Lead</option>
+              <option value="Cohort Suggestion for PR">General Cohort Suggestion for PR</option>
+            </select>
+          </div>
+
+          <div class="flex items-center justify-between bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200">
+            <div>
+              <span class="text-xs font-semibold text-slate-800 block">Post Anonymously</span>
+              <span class="text-[11px] text-slate-500">Hide your name if you prefer privacy</span>
+            </div>
+            <input type="checkbox" id="suggAnonToggle" onchange="toggleAnonName()" class="w-4 h-4 accent-emerald-600 rounded cursor-pointer" />
+          </div>
+
+          <div id="suggNameWrap">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Your Name &amp; Cohort / Alumni Track</label>
+            <input
+              type="text"
+              id="suggAuthor"
+              maxlength="70"
+              placeholder="e.g., Rahul (2024 Alumni – Hamburg) or Elena (Current Cohort)"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            />
+          </div>
+
+          <div>
+            <div class="flex justify-between items-center mb-1">
+              <label class="block text-xs font-semibold text-slate-700">Message *</label>
+              <span id="suggCharCount" class="text-[11px] font-mono text-slate-400">0 / 450</span>
+            </div>
+            <textarea
+              id="suggMessage"
+              rows="4"
+              required
+              maxlength="450"
+              oninput="document.getElementById('suggCharCount').textContent = this.value.length + ' / 450'"
+              placeholder="Share real-world experience on an internship/PhD track, or specify the exact research area/company where you want to connect with an InterMaths alum..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            id="suggSubmitBtn"
+            class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-display font-bold text-sm shadow-sm transition-all"
+          >
+            Publish to Shared Board
+          </button>
+        </form>
+      </div>
+
+      <!-- Right Feed -->
+      <div class="lg:col-span-7 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display font-bold text-base text-navy-900">Live Board Feed</h3>
+          <span id="suggCountBadge" class="text-xs font-mono text-slate-500">0 posts</span>
+        </div>
+        <div id="suggestionsFeed" class="space-y-3.5"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 3: LEADERSHIP PORTFOLIO & SENTINEL PRESS COVERAGE                 -->
+  <!-- ===================================================================== -->
+  <section id="tab-portfolio" class="tab-panel hidden max-w-5xl mx-auto px-4 sm:px-6 py-10">
+    <div class="mb-8">
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 mb-2">
+        Governance Track Record &amp; Public Recognition
+      </span>
+      <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-900">Leadership Portfolio &amp; Media Highlights</h2>
+      <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl">
+        Why an organized, listener-first ambivert makes an effective Programme Representative: years of consistent student governance, building peer platforms from scratch, and bridging academic communities.
+      </p>
+    </div>
+
+    <!-- Leadership Experience Cards -->
+    <div class="space-y-5 mb-12">
+      <!-- Role 1: Manthan -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm card-hover">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <h3 class="font-display font-bold text-lg text-navy-900">Senior Member — Manthan (The Quizzing Society)</h3>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-navy-900 text-emerald-300">Hindu College, University of Delhi</span>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Served as a Senior Member in one of India's most active undergraduate academic and quizzing societies. Coordinated multi-college events, curated rigorous research-driven competitions, and collaborated across diverse student teams—experience directly transferable to organizing cross-cohort InterMaths alumni panels and academic exchanges.
+        </p>
+      </div>
+
+      <!-- Role 2: Pragya -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm card-hover">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <h3 class="font-display font-bold text-lg text-navy-900">Co-Founder &amp; Founding Member — Pragya</h3>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Student-Led Mentorship &amp; Outreach Initiative</span>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Co-founded Pragya from the ground up to solve the exact problem we face now: connecting students with reliable guidance, mentorship, and structured opportunities rather than leaving everyone to figure things out in isolation. Built sustainable peer-to-peer workflows that outlasted individual batches.
+        </p>
+      </div>
+
+      <!-- Role 3: Student Union Secretary -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm card-hover">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <h3 class="font-display font-bold text-lg text-navy-900">Student Union Secretary (3 Consecutive Years)</h3>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700">High School Student Governance</span>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Elected and re-elected for three consecutive terms to represent the student body in formal academic and administrative meetings. Learned how to listen quietly to every corner of a cohort, synthesize concerns clearly, and advocate constructively with faculty and committees.
+        </p>
+      </div>
+    </div>
+
+    <!-- Press & Media Features (The Sentinel Assam) -->
+    <div class="bg-navy-950 text-white rounded-3xl p-6 sm:p-8 border border-navy-800 shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-emerald-400">In The Press · The Sentinel Assam</span>
+          <h3 class="font-display font-extrabold text-xl sm:text-2xl mt-1">Journey &amp; Academic Milestones Featured in Media</h3>
+        </div>
+      </div>
+      <p class="text-slate-300 text-sm leading-relaxed mb-6 max-w-3xl">
+        For classmates who want to know a bit more about my background beyond university corridors: coming from an Assamese-medium school in Demow (Sivasagar, Assam) to graduating with honors from Hindu College, University of Delhi, and joining InterMaths in L'Aquila, my academic journey was recently covered by <em>The Sentinel</em>:
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Sentinel Article 1 -->
+        <article class="bg-white/5 border border-white/10 rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-xs text-emerald-300 font-mono mb-2">
+              <span>The Sentinel Assam</span>
+              <span>25 Nov 2026</span>
+            </div>
+            <h4 class="font-display font-bold text-base text-white leading-snug mb-2">
+              Demow student wins two gold medals at Delhi University
+            </h4>
+            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+              <strong>Summary:</strong> Highlights graduating with a B.Sc. (Honours) in Mathematics from Hindu College, University of Delhi with two academic gold medals before commencing the Erasmus Mundus Master's in Interdisciplinary Mathematics (InterMaths) at the University of L'Aquila, Italy.
+            </p>
+          </div>
+          <a
+            href="https://www.sentinelassam.com/north-east-india-news/assam-news/demow-student-wins-two-gold-medals-at-delhi-university"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300"
+          >
+            Read full article on The Sentinel ↗
+          </a>
+        </article>
+
+        <!-- Sentinel Article 2 -->
+        <article class="bg-white/5 border border-white/10 rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-xs text-emerald-300 font-mono mb-2">
+              <span>The Sentinel Assam</span>
+              <span>16 Sep 2026</span>
+            </div>
+            <h4 class="font-display font-bold text-base text-white leading-snug mb-2">
+              Assam: Imandar Saikia Secures 35th Rank in CSIR-UGC NET 2026
+            </h4>
+            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+              <strong>Summary:</strong> Covers securing All-India Rank 35 (Junior Research Fellowship) in Mathematical Sciences in the CSIR-UGC NET 2026 examination on the first attempt prior to joining the InterMaths European consortium.
+            </p>
+          </div>
+          <a
+            href="https://www.sentinelassam.com/north-east-india-news/assam-news/assam-imandar-saikia-secures-35th-rank-in-csir-ugc-net-2026"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300"
+          >
+            Read full article on The Sentinel ↗
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: SHARE AN OPPORTUNITY                                           -->
+  <!-- ===================================================================== -->
+  <div id="oppModal" class="fixed inset-0 z-50 hidden bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 class="font-display font-bold text-lg text-navy-900">Share an Internship or PhD Opening</h3>
+          <p class="text-xs text-slate-500">Contributor name is required. Verified badge is added once link is checked.</p>
+        </div>
+        <button type="button" onclick="closeOppModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2">&times;</button>
+      </div>
+
+      <form id="oppForm" onsubmit="submitOpportunity(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Your Name (Student or Alumni) *</label>
+          <input type="text" id="oppSharedBy" required minlength="2" maxlength="60" placeholder="e.g., Marco R. or Ananya S." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Category *</label>
+            <select id="oppCategory" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+              <option value="July 2027 Internship">July 2027 Internship</option>
+              <option value="PhD Position">PhD Position</option>
+              <option value="Research Fellowship">Research Fellowship</option>
             </select>
           </div>
           <div>
-            <label for="oppTrackInput" class="block text-xs font-bold text-navy mb-1">Focus Area <span class="text-rose-600">*</span></label>
-            <select id="oppTrackInput" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-emeraldbrand">
-              <option value="Scientific Computing">Scientific Computing</option>
-              <option value="Healthcare & Epidemiology">Healthcare &amp; Epidemiology</option>
-              <option value="Industrial & Finance">Industrial &amp; Finance</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div>
-            <label for="oppLocationInput" class="block text-xs font-bold text-navy mb-1">University / Organization <span class="text-rose-600">*</span></label>
-            <input
-              id="oppLocationInput"
-              type="text"
-              required
-              maxlength="80"
-              placeholder="e.g., Vienna, Austria"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-emeraldbrand focus:border-emeraldbrand"
-            />
-          </div>
-          <div>
-            <label for="oppDatesInput" class="block text-xs font-bold text-navy mb-1">Program Dates / Intake</label>
-            <input
-              id="oppDatesInput"
-              type="text"
-              maxlength="80"
-              placeholder="e.g., July – August 2027"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-emeraldbrand focus:border-emeraldbrand"
-            />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div>
-            <label for="oppDeadlineInput" class="block text-xs font-bold text-navy mb-1">Application Deadline <span class="text-rose-600">*</span></label>
-            <input
-              id="oppDeadlineInput"
-              type="text"
-              required
-              maxlength="60"
-              placeholder="e.g., 15 February 2027"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-emeraldbrand focus:border-emeraldbrand"
-            />
-          </div>
-          <div>
-            <label for="oppUrlInput" class="block text-xs font-bold text-navy mb-1">Official Website URL <span class="text-rose-600">*</span></label>
-            <input
-              id="oppUrlInput"
-              type="url"
-              required
-              maxlength="300"
-              placeholder="https://..."
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-emeraldbrand focus:border-emeraldbrand"
-            />
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Focus / Track *</label>
+            <input type="text" id="oppTrack" required placeholder="e.g., Scientific Computing / BioMath" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
           </div>
         </div>
 
         <div>
-          <label for="oppSummaryInput" class="block text-xs font-bold text-navy mb-1">Summary &amp; Real-Life Tips <span class="text-rose-600">*</span></label>
-          <textarea
-            id="oppSummaryInput"
-            rows="3"
-            required
-            maxlength="400"
-            placeholder="Funding details, eligibility, or practical tips for InterMaths applicants..."
-            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-emeraldbrand focus:border-emeraldbrand"
-          ></textarea>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Program / Position Title *</label>
+          <input type="text" id="oppTitle" required placeholder="e.g., Summer Research Internship in PDE Modelling" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
         </div>
 
-        <div class="flex items-center justify-between gap-3 pt-2">
-          <span id="addOppErrorMsg" class="text-xs font-semibold text-rose-600" role="alert"></span>
-          <div class="flex items-center gap-2.5 ml-auto">
-            <button id="cancelAddOppBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy text-xs sm:text-sm font-semibold transition-colors">
-              Cancel
-            </button>
-            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emeraldbrand hover:bg-emeralddark text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
-              Publish to Board
-            </button>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">University / Institute *</label>
+            <input type="text" id="oppInstitution" required placeholder="e.g., INRIA / TU Hamburg" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
           </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Program Dates *</label>
+            <input type="text" id="oppDates" required placeholder="e.g., July – August 2027" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Application Deadline *</label>
+            <input type="text" id="oppDeadline" required placeholder="e.g., 31 Jan 2027" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Official Website URL *</label>
+            <input type="url" id="oppLink" required placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Brief Note &amp; Eligibility *</label>
+          <textarea id="oppDescription" rows="2" required maxlength="280" placeholder="Funding details, relevant math/modelling topics, or alumni tip..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeOppModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Cancel</button>
+          <button type="submit" id="oppSubmitBtn" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Submit Opportunity</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Application Script -->
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200 bg-white mt-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <span>Imandar Saikia · Candidate for InterMaths EMA Programme Representative</span>
+      <span>Built for transparent student-alumni collaboration &amp; ethical opportunity sharing</span>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: LIVE GOOGLE SHEETS SYNC + INTERACTIVE RENDERING           -->
+  <!-- ===================================================================== -->
   <script>
-    // =========================================================================
-    // CONNECTED GOOGLE APPS SCRIPT WEB APP URL
-    // =========================================================================
+    // Your live Google Apps Script Web App URL (already connected)
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxROdLObnYYUI_uMvuPvyY46VT9P4XhFnje1iiJq6ParM-27LU-3ynuc623q4NcVfrE/exec";
-    const IS_CLOUD_ENABLED = Boolean(GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.trim().startsWith("https://"));
 
-    function sanitizeText(str, maxLen = 400) {
-      return String(str || '').replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, maxLen);
-    }
-
-    function isSafeHttpUrl(urlStr) {
-      try {
-        const parsed = new URL(String(urlStr || '').trim());
-        return parsed.protocol === 'https:' || parsed.protocol === 'http:';
-      } catch (e) {
-        return false;
+    // Curated & Verified Real Opportunities (Summer / July 2027 Internships & PhD Calls)
+    const VERIFIED_OPPORTUNITIES = [
+      {
+        id: "ver-1",
+        title: "Student Summer Research Fellowship (SSRF 2027)",
+        institution: "ETH Zurich (Dept. of Computer Science & Math)",
+        category: "July 2027 Internship",
+        track: "Scientific Computing, Data Science & Algorithms",
+        dates: "2 July – 27 August 2027",
+        deadline: "16 December 2026 (13:00 CET)",
+        link: "https://inf.ethz.ch/studies/summer-research-fellowship.html",
+        description: "Fully funded summer fellowship in Zurich covering travel, accommodation, and living stipend for BSc/MSc students working on mathematical foundations, ML, and computational science.",
+        sharedBy: "Imandar Saikia",
+        verified: true
+      },
+      {
+        id: "ver-2",
+        title: "CERN openlab Summer Student Programme 2027",
+        institution: "CERN (Geneva, Switzerland)",
+        category: "July 2027 Internship",
+        track: "High-Performance Computing & Mathematical Modelling",
+        dates: "9 Weeks (Late June – August 2027)",
+        deadline: "21 January 2027 (23:59 CET)",
+        link: "https://openlab.cern/cern-openlab-summer-student-programme/",
+        description: "Paid scientific computing and data modelling internship in Geneva (94 CHF/day allowance + travel & health insurance) open to MSc mathematics and computing students.",
+        sharedBy: "Imandar Saikia",
+        verified: true
+      },
+      {
+        id: "ver-3",
+        title: "AScI International Summer Research Programme 2027",
+        institution: "Aalto University (Espoo / Helsinki, Finland)",
+        category: "July 2027 Internship",
+        track: "Applied Mathematics, Systems Analysis & ML",
+        dates: "12 Weeks (June – August 2027)",
+        deadline: "7 – 31 January 2027",
+        link: "https://www.aalto.fi/en/aalto-university-science-institute-asci/aalto-university-science-institute-international-summer-research-programme",
+        description: "Salaried full-time research assistantship (€2,000+/month + travel bonus) across Aalto's mathematics, systems engineering, and computational science groups.",
+        sharedBy: "Imandar Saikia",
+        verified: true
+      },
+      {
+        id: "ver-4",
+        title: "Vienna BioCenter (VBC) Summer School 2027",
+        institution: "Vienna BioCenter (Vienna, Austria)",
+        category: "July 2027 Internship",
+        track: "Mathematical Biology & Computational Life Sciences",
+        dates: "1 July – 31 August 2027",
+        deadline: "11 January 2027 (23:00 CET)",
+        link: "https://training.vbc.ac.at/how-to-apply/",
+        description: "Fully funded summer research fellowship in Vienna (stipend, free housing, and travel) ideal for InterMaths students specializing in biomedical and quantitative biology modelling.",
+        sharedBy: "Imandar Saikia",
+        verified: true
+      },
+      {
+        id: "ver-5",
+        title: "IMPRS / MPI-CBG Student Summer Research Internships",
+        institution: "Max Planck Institute of Molecular Cell Biology & Genetics (Dresden)",
+        category: "July 2027 Internship",
+        track: "Biophysics, Systems Biology & Scientific Computing",
+        dates: "Summer 2027 (Includes July 2027)",
+        deadline: "12 January 2027",
+        link: "https://imprs.mpi-cbg.de/3768/Internships",
+        description: "Interdisciplinary internships in Dresden at the interface of mathematical modelling, image analysis, and quantitative cellular systems.",
+        sharedBy: "Imandar Saikia",
+        verified: true
+      },
+      {
+        id: "ver-6",
+        title: "BCAM Visiting & Research Internship Programme",
+        institution: "Basque Center for Applied Mathematics (Bilbao, Spain)",
+        category: "July 2027 Internship",
+        track: "PDEs, CFD, Mathematical Biology & Data Science",
+        dates: "Flexible / Summer 2027",
+        deadline: "Rolling Applications",
+        link: "https://www.bcamath.org/en/join-us/bcam-visiting-programmes",
+        description: "Research placements in Bilbao working directly with applied math groups in partial differential equations, fluid dynamics, and mathematical oncology.",
+        sharedBy: "Imandar Saikia",
+        verified: true
+      },
+      {
+        id: "ver-7",
+        title: "ISTA Fully Funded PhD Positions (2027 Intake)",
+        institution: "Institute of Science and Technology Austria (Klosterneuburg / Vienna)",
+        category: "PhD Position",
+        track: "Mathematics, Scientific Computing & Quantitative Biology",
+        dates: "Starts September 2027",
+        deadline: "8 January 2027 (15:00 CET)",
+        link: "https://phd.pages.ista.ac.at/phd-application-admission/",
+        description: "5-year fully funded doctoral contracts near Vienna with interdisciplinary lab rotations—an ideal direct progression for InterMaths graduates.",
+        sharedBy: "Imandar Saikia",
+        verified: true
+      },
+      {
+        id: "ver-8",
+        title: "Max Planck Institute for Mathematics in the Sciences — PhD Call",
+        institution: "MPI MiS (Leipzig, Germany)",
+        category: "PhD Position",
+        track: "Applied Mathematics, Nonlinear Algebra & Complex Systems",
+        dates: "2027 Academic Year",
+        deadline: "Check Official Portal",
+        link: "https://www.mis.mpg.de/for-applicants",
+        description: "Funded doctoral openings in Leipzig covering applied analysis, geometric modelling, scientific computing, and mathematical data science.",
+        sharedBy: "Imandar Saikia",
+        verified: true
       }
+    ];
+
+    let currentFilter = "ALL";
+    let remoteOpportunities = [];
+    let suggestionsList = [];
+
+    // Tab Navigation
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-panel").forEach(panel => panel.classList.add("hidden"));
+      const target = document.getElementById("tab-" + tabName);
+      if (target) target.classList.remove("hidden");
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const isActive = btn.getAttribute("data-tab") === tabName;
+        btn.className = isActive
+          ? "tab-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy-900 text-white shadow-sm whitespace-nowrap transition-all"
+          : "tab-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy-900 hover:bg-slate-100 whitespace-nowrap transition-all";
+      });
     }
 
-    // =========================================================================
-    // 1. TWO-TAB SWITCHER (Opportunities Hub vs Suggestions & Alumni Insights)
-    // =========================================================================
-    let activeMainTab = 'opportunities';
-
-    function switchMainTab(tabName) {
-      activeMainTab = tabName === 'suggestions' ? 'suggestions' : 'opportunities';
-
-      document.querySelectorAll('.tab-panel').forEach(panel => {
-        if (panel.id === `panel-${activeMainTab}`) {
-          panel.classList.remove('hidden');
+    // Opportunities Filter & Safe Rendering
+    function setOppFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll(".opp-filter").forEach(btn => {
+        const active = btn.getAttribute("data-filter") === filter;
+        if (btn.getAttribute("data-filter") === "VERIFIED") {
+          btn.className = active
+            ? "opp-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white"
+            : "opp-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100";
         } else {
-          panel.classList.add('hidden');
+          btn.className = active
+            ? "opp-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy-900 text-white"
+            : "opp-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200";
         }
       });
-
-      document.querySelectorAll('.main-tab-btn').forEach(btn => {
-        const isActive = btn.getAttribute('data-tab-target') === activeMainTab;
-        btn.className = isActive
-          ? 'main-tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-navy shadow-sm'
-          : 'main-tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-navy';
-      });
-    }
-
-    document.querySelectorAll('.main-tab-btn, .main-tab-trigger').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.getAttribute('data-tab-target');
-        if (target) {
-          switchMainTab(target);
-          document.querySelector('main').scrollIntoView({ behavior: 'smooth' });
-        }
-      });
-    });
-
-    // =========================================================================
-    // 2. TAB 1: VERIFIED & COMMUNITY OPPORTUNITIES HUB
-    // =========================================================================
-    const STORAGE_SAVED_OPPS_KEY = 'imandar_intermaths_saved_opps_v6';
-    const STORAGE_CUSTOM_OPPS_KEY = 'imandar_intermaths_custom_opps_v6';
-
-    const verifiedOpportunities = [
-      {
-        id: 'eth-ssrf-2027',
-        title: 'ETH Zurich — Student Summer Research Fellowship (SSRF 2027)',
-        category: 'July 2027 Internships',
-        track: 'Scientific Computing',
-        location: 'ETH Zurich, Switzerland',
-        dates: '2 July – 27 August 2027',
-        deadline: '16 December 2026 (13:00 CET)',
-        verified: true,
-        sharedBy: 'Imandar Saikia',
-        url: 'https://inf.ethz.ch/studies/summer-research-fellowship.html',
-        summary: 'Fully funded summer research fellowship in Zurich covering travel, accommodation, and living stipend; open to BSc/MSc students in mathematics, data science, and computer science.'
-      },
-      {
-        id: 'cern-openlab-2027',
-        title: 'CERN openlab — Summer Student Programme 2027',
-        category: 'July 2027 Internships',
-        track: 'Scientific Computing',
-        location: 'CERN, Geneva, Switzerland',
-        dates: '9 Weeks (June – August 2027)',
-        deadline: '21 January 2027 (23:59 CET)',
-        verified: true,
-        sharedBy: 'Imandar Saikia',
-        url: 'https://openlab.cern/cern-openlab-summer-student-programme/',
-        summary: 'Paid scientific computing & data modelling internship in Geneva (94 CHF/day + travel & health insurance) for BSc/MSc students in mathematics, physics, or CS.'
-      },
-      {
-        id: 'aalto-asci-2027',
-        title: 'Aalto University (AScI) — International Summer Research Programme 2027',
-        category: 'July 2027 Internships',
-        track: 'Industrial & Finance',
-        location: 'Espoo / Helsinki, Finland',
-        dates: '12 Weeks (June – August 2027)',
-        deadline: '31 January 2027',
-        verified: true,
-        sharedBy: 'Imandar Saikia',
-        url: 'https://www.aalto.fi/en/aalto-university-science-institute-asci/aalto-university-science-institute-international-summer-research-programme',
-        summary: 'Paid full-time research assistantship (€2,000+/month + travel bonus) across mathematics, systems analysis, optimization, and computational science.'
-      },
-      {
-        id: 'vbc-summer-2027',
-        title: 'Vienna BioCenter (VBC) — Summer School 2027',
-        category: 'July 2027 Internships',
-        track: 'Healthcare & Epidemiology',
-        location: 'Vienna, Austria',
-        dates: '1 July – 31 August 2027',
-        deadline: '11 January 2027 (23:00 CET)',
-        verified: true,
-        sharedBy: 'Imandar Saikia',
-        url: 'https://training.vbc.ac.at/how-to-apply/',
-        summary: 'Fully funded summer research fellowship in Vienna (stipend, housing, and travel) ideal for mathematical & computational biology and biomedical modelling students.'
-      },
-      {
-        id: 'imprs-mpicbg-2027',
-        title: 'IMPRS / MPI-CBG Dresden — Student Summer Research Internships 2027',
-        category: 'July 2027 Internships',
-        track: 'Healthcare & Epidemiology',
-        location: 'Dresden, Germany',
-        dates: 'Summer / July 2027',
-        deadline: '12 January 2027',
-        verified: true,
-        sharedBy: 'Imandar Saikia',
-        url: 'https://imprs.mpi-cbg.de/3768/Internships',
-        summary: 'Research internships at Max Planck Institute of Molecular Cell Biology and Genetics at the interface of mathematical modelling, scientific computing, and systems biology.'
-      },
-      {
-        id: 'bcam-visiting-2027',
-        title: 'BCAM (Basque Center for Applied Mathematics) — Visiting Research Internships',
-        category: 'July 2027 Internships',
-        track: 'Scientific Computing',
-        location: 'Bilbao, Spain',
-        dates: 'Flexible / Summer 2027',
-        deadline: 'Rolling Applications',
-        verified: true,
-        sharedBy: 'Imandar Saikia',
-        url: 'https://www.bcamath.org/en/join-us/bcam-visiting-programmes',
-        summary: 'Applied mathematics, PDEs, computational fluid dynamics, and mathematical biology research internships in Bilbao, Spain.'
-      },
-      {
-        id: 'ista-phd-2027',
-        title: 'ISTA (Institute of Science and Technology Austria) — Fully Funded PhD Positions 2027',
-        category: 'PhD Positions',
-        track: 'Healthcare & Epidemiology',
-        location: 'Klosterneuburg (Vienna), Austria',
-        dates: 'Starts September 2027',
-        deadline: '8 January 2027 (15:00 CET)',
-        verified: true,
-        sharedBy: 'Imandar Saikia',
-        url: 'https://phd.pages.ista.ac.at/phd-application-admission/',
-        summary: '5-year fully funded doctoral contracts near Vienna in Mathematics, Data Science & Scientific Computing, and Quantitative Biology.'
-      },
-      {
-        id: 'mpi-mis-phd-2027',
-        title: 'Max Planck Institute for Mathematics in the Sciences (MPI MiS) — PhD Call 2027',
-        category: 'PhD Positions',
-        track: 'Industrial & Finance',
-        location: 'Leipzig, Germany',
-        dates: '2027 Doctoral Intake',
-        deadline: 'Check Official Call',
-        verified: true,
-        sharedBy: 'Imandar Saikia',
-        url: 'https://www.mis.mpg.de/for-applicants',
-        summary: 'Funded doctoral openings in applied mathematics, nonlinear algebra, scientific computing, and interdisciplinary data science.'
-      },
-      {
-        id: 'sissa-phd-2027',
-        title: 'SISSA Trieste — PhD Fellowships in Mathematical Analysis, Modelling & Applications',
-        category: 'PhD Positions',
-        track: 'Scientific Computing',
-        location: 'Trieste, Italy',
-        dates: '2027 Doctoral Intake',
-        deadline: 'Check Official Call',
-        verified: true,
-        sharedBy: 'Imandar Saikia',
-        url: 'https://www.sissa.it/phd-admission',
-        summary: 'Fully funded 4-year PhD fellowships in Italy focusing on numerical analysis, PDEs, control theory, and mathematical modelling.'
-      },
-      {
-        id: 'inria-positions-2027',
-        title: 'INRIA — Research Internships & Doctoral Positions in Applied Mathematics',
-        category: 'PhD Positions',
-        track: 'Scientific Computing',
-        location: 'France (incl. Sophia Antipolis / Nice)',
-        dates: '2027 Intakes',
-        deadline: 'Rolling / Campaign Dates',
-        verified: true,
-        sharedBy: 'Imandar Saikia',
-        url: 'https://www.inria.fr/en/join-inria',
-        summary: 'Research internships and doctoral contracts across INRIA centres in France, including Sophia Antipolis near Nice, in scientific computing and mathematical modelling.'
-      }
-    ];
-
-    let communityOpportunities = JSON.parse(localStorage.getItem(STORAGE_CUSTOM_OPPS_KEY)) || [];
-    let savedOppIds = JSON.parse(localStorage.getItem(STORAGE_SAVED_OPPS_KEY)) || [];
-    let activeOppFilter = 'All';
-    let activeOppTrack = 'All Tracks';
-    let oppSearchQuery = '';
-    let showSavedOnly = false;
-
-    const oppFilterChoices = [
-      'All',
-      'Verified Only',
-      'July 2027 Internships',
-      'PhD Positions',
-      'Grants & Summer Schools'
-    ];
-
-    const oppCategoryTabs = document.getElementById('oppCategoryTabs');
-    const opportunitiesGrid = document.getElementById('opportunitiesGrid');
-    const oppSearchInput = document.getElementById('oppSearchInput');
-    const oppTrackFilter = document.getElementById('oppTrackFilter');
-    const toggleSavedOnlyBtn = document.getElementById('toggleSavedOnlyBtn');
-    const savedCountBadge = document.getElementById('savedCountBadge');
-
-    function getAllOpportunities() {
-      return [...verifiedOpportunities, ...communityOpportunities];
-    }
-
-    function renderOppCategoryTabs() {
-      oppCategoryTabs.replaceChildren();
-      oppFilterChoices.forEach(choice => {
-        const isActive = !showSavedOnly && activeOppFilter === choice;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = isActive
-          ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy text-white shadow-sm transition-all'
-          : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-50 text-slate-600 border border-slate-200 hover:border-emeraldbrand hover:text-navy transition-all';
-        btn.textContent = choice;
-        btn.addEventListener('click', () => {
-          showSavedOnly = false;
-          activeOppFilter = choice;
-          renderOppCategoryTabs();
-          renderOpportunities();
-        });
-        oppCategoryTabs.appendChild(btn);
-      });
+      renderOpportunities();
     }
 
     function renderOpportunities() {
-      savedCountBadge.textContent = savedOppIds.length;
-      opportunitiesGrid.replaceChildren();
+      const grid = document.getElementById("opportunitiesGrid");
+      const query = (document.getElementById("oppSearchInput").value || "").trim().toLowerCase();
+      const all = [...VERIFIED_OPPORTUNITIES, ...remoteOpportunities];
 
-      const filtered = getAllOpportunities().filter(opp => {
-        if (showSavedOnly && !savedOppIds.includes(opp.id)) return false;
-        if (!showSavedOnly) {
-          if (activeOppFilter === 'Verified Only') {
-            if (!opp.verified) return false;
-          } else if (activeOppFilter !== 'All' && opp.category !== activeOppFilter) {
-            return false;
-          }
-        }
-        if (activeOppTrack !== 'All Tracks' && opp.track !== activeOppTrack) return false;
-        if (oppSearchQuery) {
-          const hay = `${opp.title} ${opp.location} ${opp.dates || ''} ${opp.summary} ${opp.track} ${opp.category} ${opp.sharedBy || ''}`.toLowerCase();
-          if (!hay.includes(oppSearchQuery.toLowerCase())) return false;
-        }
-        return true;
+      const filtered = all.filter(item => {
+        if (currentFilter === "VERIFIED" && !item.verified) return false;
+        if (currentFilter !== "ALL" && currentFilter !== "VERIFIED" && item.category !== currentFilter) return false;
+        if (!query) return true;
+        const hay = `${item.title} ${item.institution} ${item.track} ${item.description} ${item.sharedBy}`.toLowerCase();
+        return hay.includes(query);
       });
 
+      grid.innerHTML = "";
       if (filtered.length === 0) {
-        const emptyBox = document.createElement('div');
-        emptyBox.className = 'md:col-span-2 bg-white border border-dashed border-slate-300 rounded-2xl p-8 text-center';
-        const p1 = document.createElement('p');
-        p1.className = 'font-display font-bold text-navy text-base';
-        p1.textContent = 'No opportunities match your current filter.';
-        const p2 = document.createElement('p');
-        p2.className = 'text-sm text-slate-500 mt-1';
-        p2.textContent = 'Clear your search filter or click "+ Share Opportunity" to add an official call.';
-        emptyBox.appendChild(p1);
-        emptyBox.appendChild(p2);
-        opportunitiesGrid.appendChild(emptyBox);
+        const empty = document.createElement("div");
+        empty.className = "col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500";
+        empty.textContent = "No matching opportunities found. Try clearing your filter or share a new listing!";
+        grid.appendChild(empty);
         return;
       }
 
-      filtered.forEach(opp => {
-        const isSaved = savedOppIds.includes(opp.id);
-        const isVerified = Boolean(opp.verified);
-        const safeUrl = isSafeHttpUrl(opp.url) ? opp.url.trim() : '#';
-        const contributor = sanitizeText(opp.sharedBy, 60) || 'Cohort Member';
+      filtered.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "bg-white rounded-2xl border border-slate-200 p-5 shadow-sm card-hover flex flex-col justify-between";
 
-        const card = document.createElement('article');
-        card.className = 'bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 flex flex-col justify-between shadow-sm hover:border-emeraldbrand/60 hover:shadow-md transition-all';
+        const top = document.createElement("div");
 
-        const topDiv = document.createElement('div');
+        // Badges row
+        const badges = document.createElement("div");
+        badges.className = "flex flex-wrap items-center justify-between gap-2 mb-3";
 
-        const headerRow = document.createElement('div');
-        headerRow.className = 'flex items-start justify-between gap-2 mb-3';
+        const catBadge = document.createElement("span");
+        catBadge.className = item.category === "PhD Position"
+          ? "px-2.5 py-1 rounded-md text-[11px] font-semibold bg-indigo-50 text-indigo-700"
+          : "px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-800";
+        catBadge.textContent = item.category || "Opportunity";
+        badges.appendChild(catBadge);
 
-        const badgesWrap = document.createElement('div');
-        badgesWrap.className = 'flex flex-wrap items-center gap-1.5';
-
-        if (isVerified) {
-          const verBadge = document.createElement('span');
-          verBadge.className = 'inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-emerald-100 text-emeralddark border border-emerald-300/80';
-          verBadge.textContent = 'Verified by Imandar ✓';
-          badgesWrap.appendChild(verBadge);
+        if (item.verified) {
+          const verBadge = document.createElement("span");
+          verBadge.className = "px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200";
+          verBadge.textContent = "Verified by Imandar ✓";
+          badges.appendChild(verBadge);
         } else {
-          const commBadge = document.createElement('span');
-          commBadge.className = 'inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200';
-          commBadge.textContent = 'Community Shared';
-          badgesWrap.appendChild(commBadge);
+          const commBadge = document.createElement("span");
+          commBadge.className = "px-2.5 py-1 rounded-full text-[11px] font-medium bg-amber-50 text-amber-700 border border-amber-200";
+          commBadge.textContent = "Community Added · Pending Check";
+          badges.appendChild(commBadge);
         }
+        top.appendChild(badges);
 
-        const catBadge = document.createElement('span');
-        catBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-navy text-white';
-        catBadge.textContent = sanitizeText(opp.category, 40);
-        badgesWrap.appendChild(catBadge);
+        // Title & Institution
+        const h3 = document.createElement("h3");
+        h3.className = "font-display font-bold text-base sm:text-lg text-navy-900 leading-snug";
+        h3.textContent = item.title;
+        top.appendChild(h3);
 
-        const trackBadge = document.createElement('span');
-        trackBadge.className = 'text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700';
-        trackBadge.textContent = sanitizeText(opp.track, 40);
-        badgesWrap.appendChild(trackBadge);
+        const inst = document.createElement("p");
+        inst.className = "text-xs font-semibold text-emerald-700 mt-1";
+        inst.textContent = item.institution;
+        top.appendChild(inst);
 
-        const saveBtn = document.createElement('button');
-        saveBtn.type = 'button';
-        saveBtn.className = isSaved
-          ? 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 border border-emeraldbrand text-emeralddark shrink-0'
-          : 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-600 hover:border-emeraldbrand shrink-0';
-        saveBtn.textContent = isSaved ? 'Saved ★' : 'Save ☆';
-        saveBtn.addEventListener('click', () => {
-          if (savedOppIds.includes(opp.id)) {
-            savedOppIds = savedOppIds.filter(i => i !== opp.id);
-          } else {
-            savedOppIds.push(opp.id);
-          }
-          localStorage.setItem(STORAGE_SAVED_OPPS_KEY, JSON.stringify(savedOppIds));
-          renderOpportunities();
-        });
+        const track = document.createElement("p");
+        track.className = "text-[11px] font-mono text-slate-500 mt-1";
+        track.textContent = "Focus: " + (item.track || "Interdisciplinary Mathematics");
+        top.appendChild(track);
 
-        headerRow.appendChild(badgesWrap);
-        headerRow.appendChild(saveBtn);
-        topDiv.appendChild(headerRow);
+        const desc = document.createElement("p");
+        desc.className = "text-xs sm:text-sm text-slate-600 leading-relaxed mt-3";
+        desc.textContent = item.description;
+        top.appendChild(desc);
 
-        const titleEl = document.createElement('h3');
-        titleEl.className = 'font-display font-bold text-lg text-navy leading-snug';
-        titleEl.textContent = sanitizeText(opp.title, 140);
-        topDiv.appendChild(titleEl);
+        // Meta box
+        const meta = document.createElement("div");
+        meta.className = "mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-[11px]";
 
-        const metaRow = document.createElement('div');
-        metaRow.className = 'mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600 font-medium';
-        const locSpan = document.createElement('span');
-        locSpan.textContent = `📍 ${sanitizeText(opp.location, 80)}`;
-        metaRow.appendChild(locSpan);
+        const d1 = document.createElement("div");
+        d1.innerHTML = `<span class="text-slate-400 block">Program Dates</span>`;
+        const d1Val = document.createElement("span");
+        d1Val.className = "font-semibold text-slate-800";
+        d1Val.textContent = item.dates || "Summer 2027";
+        d1.appendChild(d1Val);
 
-        if (opp.dates) {
-          const dateSpan = document.createElement('span');
-          dateSpan.className = 'text-navy font-semibold';
-          dateSpan.textContent = `🗓 ${sanitizeText(opp.dates, 80)}`;
-          metaRow.appendChild(dateSpan);
-        }
-        topDiv.appendChild(metaRow);
+        const d2 = document.createElement("div");
+        d2.innerHTML = `<span class="text-slate-400 block">Deadline</span>`;
+        const d2Val = document.createElement("span");
+        d2Val.className = "font-semibold text-slate-800";
+        d2Val.textContent = item.deadline || "See Portal";
+        d2.appendChild(d2Val);
 
-        const descEl = document.createElement('p');
-        descEl.className = 'mt-2.5 text-sm text-slate-600 leading-relaxed';
-        descEl.textContent = sanitizeText(opp.summary, 400);
-        topDiv.appendChild(descEl);
+        meta.appendChild(d1);
+        meta.appendChild(d2);
+        top.appendChild(meta);
+        card.appendChild(top);
 
-        card.appendChild(topDiv);
+        // Bottom Footer
+        const bottom = document.createElement("div");
+        bottom.className = "mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2";
 
-        const bottomDiv = document.createElement('div');
-        bottomDiv.className = 'mt-5 pt-3.5 border-t border-slate-100 space-y-2.5 text-xs';
+        const by = document.createElement("span");
+        by.className = "text-[11px] text-slate-500";
+        by.textContent = "Shared by " + (item.sharedBy || "Cohort Member");
+        bottom.appendChild(by);
 
-        const attrRow = document.createElement('div');
-        attrRow.className = 'text-slate-500';
-        attrRow.textContent = isVerified
-          ? `Curated & verified by ${contributor}`
-          : `Shared by ${contributor}`;
-        bottomDiv.appendChild(attrRow);
+        const safeUrl = /^https?:\/\//i.test(item.link || "") ? item.link : "#";
+        const link = document.createElement("a");
+        link.href = safeUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.className = "inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-navy-900 hover:bg-emerald-600 text-white text-xs font-semibold transition-colors";
+        link.textContent = "Official Portal ↗";
+        bottom.appendChild(link);
 
-        const actionRow = document.createElement('div');
-        actionRow.className = 'flex flex-wrap items-center justify-between gap-2';
-
-        const deadlineBadge = document.createElement('span');
-        deadlineBadge.className = 'px-2.5 py-1 rounded-md bg-slate-100 text-slate-800 font-mono text-[11px] font-semibold';
-        deadlineBadge.textContent = `Deadline: ${sanitizeText(opp.deadline, 60)}`;
-        actionRow.appendChild(deadlineBadge);
-
-        const portalLink = document.createElement('a');
-        portalLink.href = safeUrl;
-        portalLink.target = '_blank';
-        portalLink.rel = 'noopener noreferrer';
-        portalLink.className = 'inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-navy hover:bg-emeraldbrand text-white font-semibold transition-colors shadow-sm';
-        portalLink.textContent = 'Official Portal ↗';
-        actionRow.appendChild(portalLink);
-
-        bottomDiv.appendChild(actionRow);
-        card.appendChild(bottomDiv);
-        opportunitiesGrid.appendChild(card);
+        card.appendChild(bottom);
+        grid.appendChild(card);
       });
     }
 
-    oppSearchInput.addEventListener('input', (e) => {
-      oppSearchQuery = e.target.value;
-      renderOpportunities();
-    });
-
-    oppTrackFilter.addEventListener('change', (e) => {
-      activeOppTrack = e.target.value;
-      renderOpportunities();
-    });
-
-    toggleSavedOnlyBtn.addEventListener('click', () => {
-      showSavedOnly = !showSavedOnly;
-      renderOppCategoryTabs();
-      renderOpportunities();
-    });
-
-    // Add Opportunity Modal
-    const addOppModal = document.getElementById('addOppModal');
-    const openAddOppModalBtn = document.getElementById('openAddOppModalBtn');
-    const headerAddOppBtn = document.getElementById('headerAddOppBtn');
-    const closeAddOppModalBtn = document.getElementById('closeAddOppModalBtn');
-    const cancelAddOppBtn = document.getElementById('cancelAddOppBtn');
-    const addOppForm = document.getElementById('addOppForm');
-    const addOppErrorMsg = document.getElementById('addOppErrorMsg');
-
-    function openAddOppModal() {
-      addOppErrorMsg.textContent = '';
-      addOppModal.classList.remove('hidden');
-      document.getElementById('oppContributorName').focus();
+    // Suggestions & Alumni Board Safe Rendering
+    function toggleAnonName() {
+      const isAnon = document.getElementById("suggAnonToggle").checked;
+      document.getElementById("suggNameWrap").classList.toggle("hidden", isAnon);
     }
 
-    function closeAddOppModal() {
-      addOppModal.classList.add('hidden');
-      addOppErrorMsg.textContent = '';
+    function renderSuggestions() {
+      const feed = document.getElementById("suggestionsFeed");
+      const badge = document.getElementById("suggCountBadge");
+      badge.textContent = suggestionsList.length + (suggestionsList.length === 1 ? " post" : " posts");
+      feed.innerHTML = "";
+
+      if (suggestionsList.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center";
+        empty.innerHTML = `
+          <p class="font-display font-bold text-navy-900 text-sm">No alumni insights or student requests posted yet.</p>
+          <p class="text-xs text-slate-500 mt-1">Be the first to share real-world opportunity advice or ask to connect with seniors in your field!</p>
+        `;
+        feed.appendChild(empty);
+        return;
+      }
+
+      suggestionsList.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-2xl border border-slate-200 p-5 shadow-sm";
+
+        const header = document.createElement("div");
+        header.className = "flex flex-wrap items-center justify-between gap-2 mb-2";
+
+        const cat = document.createElement("span");
+        cat.className = "px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200";
+        cat.textContent = item.category || "Cohort Suggestion";
+
+        const time = document.createElement("span");
+        time.className = "text-[11px] font-mono text-slate-400";
+        time.textContent = item.timestamp ? new Date(item.timestamp).toLocaleDateString() : "Just now";
+
+        header.appendChild(cat);
+        header.appendChild(time);
+        card.appendChild(header);
+
+        const msg = document.createElement("p");
+        msg.className = "text-sm text-slate-700 leading-relaxed whitespace-pre-line";
+        msg.textContent = item.message;
+        card.appendChild(msg);
+
+        const author = document.createElement("p");
+        author.className = "text-xs font-semibold text-navy-900 mt-3 pt-2.5 border-t border-slate-100";
+        author.textContent = "— " + (item.author || "Anonymous Cohort Member");
+        card.appendChild(author);
+
+        feed.appendChild(card);
+      });
     }
 
-    openAddOppModalBtn.addEventListener('click', openAddOppModal);
-    headerAddOppBtn.addEventListener('click', openAddOppModal);
-    closeAddOppModalBtn.addEventListener('click', closeAddOppModal);
-    cancelAddOppBtn.addEventListener('click', closeAddOppModal);
-    addOppModal.addEventListener('click', (e) => {
-      if (e.target === addOppModal) closeAddOppModal();
-    });
+    // Modal Controls
+    function openOppModal() {
+      document.getElementById("oppModal").classList.remove("hidden");
+    }
+    function closeOppModal() {
+      document.getElementById("oppModal").classList.add("hidden");
+    }
 
-    addOppForm.addEventListener('submit', async (e) => {
+    // Google Sheets Live Sync (GET & POST)
+    function setSyncStatus(state, text) {
+      const pill = document.getElementById("syncStatusPill");
+      if (!pill) return;
+      const dotColor = state === "live" ? "bg-emerald-500" : state === "error" ? "bg-rose-500" : "bg-amber-400";
+      pill.innerHTML = `<span class="w-2 h-2 rounded-full ${dotColor}"></span> ${text}`;
+    }
+
+    async function syncFromCloud(manual = false) {
+      if (!GOOGLE_SCRIPT_URL) {
+        setSyncStatus("local", "Local Preview Mode");
+        return;
+      }
+      if (manual) setSyncStatus("syncing", "Syncing...");
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL);
+        const data = await res.json();
+        if (Array.isArray(data.suggestions)) {
+          suggestionsList = data.suggestions;
+          localStorage.setItem("im_cached_suggestions", JSON.stringify(suggestionsList));
+          renderSuggestions();
+        }
+        if (Array.isArray(data.opportunities)) {
+          remoteOpportunities = data.opportunities;
+          localStorage.setItem("im_cached_opps", JSON.stringify(remoteOpportunities));
+          renderOpportunities();
+        }
+        setSyncStatus("live", "Live Sheet Sync Active");
+      } catch (err) {
+        setSyncStatus("error", "Offline / Cached View");
+      }
+    }
+
+    async function submitSuggestion(e) {
       e.preventDefault();
-      addOppErrorMsg.textContent = '';
+      const btn = document.getElementById("suggSubmitBtn");
+      const isAnon = document.getElementById("suggAnonToggle").checked;
+      const rawName = (document.getElementById("suggAuthor").value || "").trim();
+      const author = isAnon || !rawName ? "Anonymous Cohort Member" : rawName;
+      const category = document.getElementById("suggCategory").value;
+      const message = (document.getElementById("suggMessage").value || "").trim();
+      if (!message) return;
 
-      const sharedBy = sanitizeText(document.getElementById('oppContributorName').value, 60);
-      if (sharedBy.length < 2 || sharedBy.toLowerCase() === 'anonymous') {
-        addOppErrorMsg.textContent = 'Please enter your name (minimum 2 characters).';
-        return;
-      }
+      btn.disabled = true;
+      btn.textContent = "Publishing...";
 
-      const title = sanitizeText(document.getElementById('oppTitleInput').value, 140);
-      const category = sanitizeText(document.getElementById('oppCategoryInput').value, 40);
-      const track = sanitizeText(document.getElementById('oppTrackInput').value, 40);
-      const location = sanitizeText(document.getElementById('oppLocationInput').value, 80);
-      const dates = sanitizeText(document.getElementById('oppDatesInput').value, 80);
-      const deadline = sanitizeText(document.getElementById('oppDeadlineInput').value, 60);
-      const rawUrl = document.getElementById('oppUrlInput').value.trim();
-      const summary = sanitizeText(document.getElementById('oppSummaryInput').value, 400);
-
-      if (!isSafeHttpUrl(rawUrl)) {
-        addOppErrorMsg.textContent = 'Please enter a valid URL starting with https:// or http://';
-        return;
-      }
-
-      const newOpp = {
-        id: 'comm-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-        title,
+      const newEntry = {
+        timestamp: new Date().toISOString(),
+        author,
         category,
-        track,
-        location,
-        dates,
-        deadline,
-        verified: false,
-        sharedBy,
-        url: rawUrl,
-        summary
+        message
       };
 
-      communityOpportunities.unshift(newOpp);
-      localStorage.setItem(STORAGE_CUSTOM_OPPS_KEY, JSON.stringify(communityOpportunities));
+      suggestionsList.unshift(newEntry);
+      renderSuggestions();
+      document.getElementById("suggestionForm").reset();
+      toggleAnonName();
+      document.getElementById("suggCharCount").textContent = "0 / 450";
 
-      showSavedOnly = false;
-      activeOppFilter = 'All';
-      switchMainTab('opportunities');
-      renderOppCategoryTabs();
-      renderOpportunities();
-      addOppForm.reset();
-      closeAddOppModal();
-
-      if (IS_CLOUD_ENABLED) {
+      if (GOOGLE_SCRIPT_URL) {
         try {
-          await postToCloud({
-            type: 'opportunity',
-            title: newOpp.title,
-            institution: newOpp.location,
-            category: newOpp.category,
-            track: newOpp.track,
-            dates: newOpp.dates,
-            deadline: newOpp.deadline,
-            link: newOpp.url,
-            description: newOpp.summary,
-            sharedBy: newOpp.sharedBy
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ type: "suggestion", ...newEntry })
           });
-          await syncFromCloud();
+          setTimeout(() => syncFromCloud(false), 1200);
         } catch (err) {
-          // Cached locally
+          setSyncStatus("error", "Saved Locally (Retry Sync)");
         }
       }
-    });
 
-    // =========================================================================
-    // 3. TAB 2: SUGGESTIONS & ALUMNI EXPERIENCE FEED (NO VOTING)
-    // =========================================================================
-    const STORAGE_NOTES_KEY = 'imandar_intermaths_suggestions_v6';
-    let cohortNotes = JSON.parse(localStorage.getItem(STORAGE_NOTES_KEY)) || [];
-
-    const suggestionForm = document.getElementById('suggestionForm');
-    const posterRoleSelect = document.getElementById('posterRole');
-    const anonToggleRow = document.getElementById('anonToggleRow');
-    const anonymousToggle = document.getElementById('anonymousToggle');
-    const senderNameInput = document.getElementById('senderName');
-    const suggestionTextInput = document.getElementById('suggestionText');
-    const suggestionCharCount = document.getElementById('suggestionCharCount');
-    const formStatusMsg = document.getElementById('formStatusMsg');
-    const cohortNotesFeed = document.getElementById('cohortNotesFeed');
-    const notesCountBadge = document.getElementById('notesCountBadge');
-
-    function syncRoleAndAnonState() {
-      const isAlumni = posterRoleSelect.value === 'InterMaths Alumni';
-      if (isAlumni) {
-        anonymousToggle.checked = false;
-        anonToggleRow.classList.add('opacity-60');
-        senderNameInput.disabled = false;
-        senderNameInput.placeholder = 'e.g., Arjun Mehta • PhD at TU Vienna / Quant at ...';
-        senderNameInput.classList.remove('bg-slate-100');
-        senderNameInput.classList.add('bg-slate-50');
-      } else {
-        anonToggleRow.classList.remove('opacity-60');
-        if (anonymousToggle.checked) {
-          senderNameInput.value = '';
-          senderNameInput.disabled = true;
-          senderNameInput.placeholder = 'Posting as Anonymous InterMaths Student';
-          senderNameInput.classList.add('bg-slate-100');
-          senderNameInput.classList.remove('bg-slate-50');
-        } else {
-          senderNameInput.disabled = false;
-          senderNameInput.placeholder = 'Enter your name (optional)';
-          senderNameInput.classList.remove('bg-slate-100');
-          senderNameInput.classList.add('bg-slate-50');
-        }
-      }
+      btn.disabled = false;
+      btn.textContent = "Publish to Shared Board";
     }
 
-    posterRoleSelect.addEventListener('change', syncRoleAndAnonState);
-    anonymousToggle.addEventListener('change', syncRoleAndAnonState);
-
-    suggestionTextInput.addEventListener('input', () => {
-      suggestionCharCount.textContent = `${suggestionTextInput.value.length} / 500`;
-    });
-
-    function formatTimestamp(ts) {
-      if (!ts) return 'Just now';
-      const d = new Date(ts);
-      if (isNaN(d.getTime())) return String(ts);
-      return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-    }
-
-    function renderNotes() {
-      notesCountBadge.textContent = `${cohortNotes.length} post${cohortNotes.length === 1 ? '' : 's'}`;
-      cohortNotesFeed.replaceChildren();
-
-      if (cohortNotes.length === 0) {
-        const emptyBox = document.createElement('div');
-        emptyBox.className = 'p-8 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center';
-        const p1 = document.createElement('p');
-        p1.className = 'font-display font-bold text-sm text-navy';
-        p1.textContent = 'No posts yet on the Alumni & Student Exchange board.';
-        const p2 = document.createElement('p');
-        p2.className = 'text-xs text-slate-500 mt-1';
-        p2.textContent = 'Be the first alumnus to share real-life opportunity advice or student to request an alumni connection!';
-        emptyBox.appendChild(p1);
-        emptyBox.appendChild(p2);
-        cohortNotesFeed.appendChild(emptyBox);
-        return;
-      }
-
-      cohortNotes.forEach(note => {
-        const isAlumniPost = String(note.author || '').includes('(Alumni)') || String(note.category || '').includes('Alumni Real-Life');
-        const card = document.createElement('div');
-        card.className = isAlumniPost
-          ? 'p-4 rounded-xl bg-emerald-50/60 border border-emerald-200'
-          : 'p-4 rounded-xl bg-slate-50 border border-slate-200/90';
-
-        const headerRow = document.createElement('div');
-        headerRow.className = 'flex items-center justify-between gap-2 mb-1.5';
-
-        const metaWrap = document.createElement('div');
-        metaWrap.className = 'flex flex-wrap items-center gap-2';
-
-        const authorSpan = document.createElement('span');
-        authorSpan.className = 'text-xs font-bold text-navy';
-        authorSpan.textContent = sanitizeText(note.author, 80) || 'Anonymous InterMaths Student';
-
-        const topicSpan = document.createElement('span');
-        topicSpan.className = isAlumniPost
-          ? 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-emeraldbrand text-white'
-          : 'text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-100 text-emeralddark';
-        topicSpan.textContent = sanitizeText(note.category, 60) || 'Cohort Suggestion';
-
-        metaWrap.appendChild(authorSpan);
-        metaWrap.appendChild(topicSpan);
-
-        const timeSpan = document.createElement('span');
-        timeSpan.className = 'text-[11px] font-mono text-slate-400 shrink-0';
-        timeSpan.textContent = formatTimestamp(note.timestamp);
-
-        headerRow.appendChild(metaWrap);
-        headerRow.appendChild(timeSpan);
-
-        const msgPara = document.createElement('p');
-        msgPara.className = 'text-xs sm:text-sm text-slate-700 leading-relaxed break-words';
-        msgPara.textContent = sanitizeText(note.message, 500);
-
-        card.appendChild(headerRow);
-        card.appendChild(msgPara);
-        cohortNotesFeed.appendChild(card);
-      });
-    }
-
-    suggestionForm.addEventListener('submit', async (e) => {
+    async function submitOpportunity(e) {
       e.preventDefault();
-      const rawText = sanitizeText(suggestionTextInput.value, 500);
-      if (!rawText) return;
+      const btn = document.getElementById("oppSubmitBtn");
+      const sharedBy = (document.getElementById("oppSharedBy").value || "").trim();
+      if (sharedBy.length < 2) return;
 
-      const isAlumni = posterRoleSelect.value === 'InterMaths Alumni';
-      const typedName = sanitizeText(senderNameInput.value, 70);
+      const payload = {
+        type: "opportunity",
+        sharedBy,
+        category: document.getElementById("oppCategory").value,
+        track: document.getElementById("oppTrack").value.trim(),
+        title: document.getElementById("oppTitle").value.trim(),
+        institution: document.getElementById("oppInstitution").value.trim(),
+        dates: document.getElementById("oppDates").value.trim(),
+        deadline: document.getElementById("oppDeadline").value.trim(),
+        link: document.getElementById("oppLink").value.trim(),
+        description: document.getElementById("oppDescription").value.trim(),
+        verified: false
+      };
 
-      let displayAuthor = 'Anonymous InterMaths Student';
-      if (isAlumni) {
-        displayAuthor = typedName ? `${typedName} (Alumni)` : 'InterMaths Alumni';
-      } else if (!anonymousToggle.checked && typedName) {
-        displayAuthor = typedName;
-      }
+      btn.disabled = true;
+      btn.textContent = "Submitting...";
 
-      const categoryVal = sanitizeText(document.getElementById('suggestionTopic').value, 60);
-
-      cohortNotes.unshift({
-        author: displayAuthor,
-        category: categoryVal,
-        message: rawText,
-        timestamp: new Date().toISOString()
-      });
-
-      localStorage.setItem(STORAGE_NOTES_KEY, JSON.stringify(cohortNotes));
-      renderNotes();
-      suggestionTextInput.value = '';
-      suggestionCharCount.textContent = '0 / 500';
-
-      if (IS_CLOUD_ENABLED) {
-        formStatusMsg.textContent = 'Syncing to live board...';
-        try {
-          await postToCloud({
-            type: 'suggestion',
-            author: displayAuthor,
-            category: categoryVal,
-            message: rawText
-          });
-          formStatusMsg.textContent = 'Posted & synced ✓';
-          await syncFromCloud();
-        } catch (err) {
-          formStatusMsg.textContent = 'Saved locally (will sync when online).';
-        }
-      } else {
-        formStatusMsg.textContent = 'Posted ✓';
-      }
-
-      setTimeout(() => {
-        formStatusMsg.textContent = '';
-      }, 4000);
-    });
-
-    // =========================================================================
-    // 4. CLOUD SYNC ENGINE (GOOGLE APPS SCRIPT)
-    // =========================================================================
-    const manualSyncBtn = document.getElementById('manualSyncBtn');
-    const manualSyncIcon = document.getElementById('manualSyncIcon');
-
-    function updateSyncIndicators(state) {
-      document.querySelectorAll('.sync-status-dot').forEach(dot => {
-        dot.className = state === 'live'
-          ? 'sync-status-dot w-2 h-2 rounded-full bg-emerald-400 animate-pulse'
-          : 'sync-status-dot w-2 h-2 rounded-full bg-amber-400';
-      });
-      document.querySelectorAll('.sync-status-text').forEach(txt => {
-        txt.textContent = state === 'live' ? 'Live Sheet Synced' : 'Offline / Cached';
-      });
-    }
-
-    async function postToCloud(payload) {
-      if (!IS_CLOUD_ENABLED) return;
-      const res = await fetch(GOOGLE_SCRIPT_URL.trim(), {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) throw new Error('Network error');
-      return res.json().catch(() => ({ status: 'ok' }));
-    }
-
-    async function syncFromCloud() {
-      if (!IS_CLOUD_ENABLED) return;
-      manualSyncIcon.classList.add('animate-spin');
-      try {
-        const res = await fetch(GOOGLE_SCRIPT_URL.trim(), { method: 'GET', cache: 'no-store' });
-        if (!res.ok) throw new Error('Sync failed');
-        const data = await res.json();
-
-        if (Array.isArray(data.suggestions)) {
-          cohortNotes = data.suggestions.map(item => ({
-            author: sanitizeText(item.author, 80) || 'Anonymous InterMaths Student',
-            category: sanitizeText(item.category, 60) || 'Cohort Suggestion',
-            message: sanitizeText(item.message, 500),
-            timestamp: item.timestamp || new Date().toISOString()
-          })).filter(n => n.message.length > 0);
-          localStorage.setItem(STORAGE_NOTES_KEY, JSON.stringify(cohortNotes));
-        }
-
-        if (Array.isArray(data.opportunities)) {
-          const validRemoteOpps = data.opportunities.map(item => ({
-            id: sanitizeText(item.id, 60) || ('remote-' + Math.random().toString(36).slice(2, 8)),
-            title: sanitizeText(item.title, 140),
-            category: sanitizeText(item.category, 40) || 'July 2027 Internships',
-            track: sanitizeText(item.track, 40) || 'Scientific Computing',
-            location: sanitizeText(item.institution || item.location, 80),
-            dates: sanitizeText(item.dates, 80),
-            deadline: sanitizeText(item.deadline, 60),
-            verified: Boolean(item.verified),
-            sharedBy: sanitizeText(item.sharedBy, 60),
-            url: String(item.link || item.url || '').trim(),
-            summary: sanitizeText(item.description || item.summary, 400)
-          })).filter(o => o.title && o.sharedBy && o.sharedBy.length >= 2 && isSafeHttpUrl(o.url));
-
-          communityOpportunities = validRemoteOpps;
-          localStorage.setItem(STORAGE_CUSTOM_OPPS_KEY, JSON.stringify(communityOpportunities));
-        }
-
-        renderOpportunities();
-        renderNotes();
-        updateSyncIndicators('live');
-      } catch (err) {
-        updateSyncIndicators('offline');
-      } finally {
-        manualSyncIcon.classList.remove('animate-spin');
-      }
-    }
-
-    manualSyncBtn.addEventListener('click', syncFromCloud);
-
-    setInterval(() => {
-      if (IS_CLOUD_ENABLED && document.visibilityState === 'visible') {
-        syncFromCloud();
-      }
-    }, 25000);
-
-    // =========================================================================
-    // 5. COPY PORTAL LINK
-    // =========================================================================
-    const copyLinkBtn = document.getElementById('copyLinkBtn');
-    const copyToast = document.getElementById('copyToast');
-
-    copyLinkBtn.addEventListener('click', () => {
-      const temp = document.createElement('textarea');
-      temp.value = window.location.href;
-      temp.style.position = 'fixed';
-      temp.style.opacity = '0';
-      document.body.appendChild(temp);
-      temp.select();
-
-      try {
-        document.execCommand('copy');
-        copyToast.classList.remove('hidden');
-        setTimeout(() => copyToast.classList.add('hidden'), 3500);
-      } catch (err) {
-        console.error('Copy failed', err);
-      } finally {
-        document.body.removeChild(temp);
-      }
-    });
-
-    // Initialize on DOM Load
-    document.addEventListener('DOMContentLoaded', () => {
-      switchMainTab('opportunities');
-      syncRoleAndAnonState();
-      renderOppCategoryTabs();
+      remoteOpportunities.unshift({ id: "local-" + Date.now(), ...payload });
       renderOpportunities();
-      renderNotes();
-      syncFromCloud();
-    });
+      document.getElementById("oppForm").reset();
+      closeOppModal();
+
+      if (GOOGLE_SCRIPT_URL) {
+        try {
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          setTimeout(() => syncFromCloud(false), 1200);
+        } catch (err) {
+          setSyncStatus("error", "Saved Locally (Retry Sync)");
+        }
+      }
+
+      btn.disabled = false;
+      btn.textContent = "Submit Opportunity";
+    }
+
+    // Initialize
+    (function init() {
+      try {
+        const cachedSugg = JSON.parse(localStorage.getItem("im_cached_suggestions") || "[]");
+        const cachedOpps = JSON.parse(localStorage.getItem("im_cached_opps") || "[]");
+        if (Array.isArray(cachedSugg)) suggestionsList = cachedSugg;
+        if (Array.isArray(cachedOpps)) remoteOpportunities = cachedOpps;
+      } catch (e) {}
+
+      renderOpportunities();
+      renderSuggestions();
+      syncFromCloud(false);
+    })();
   </script>
 </body>
 </html>
